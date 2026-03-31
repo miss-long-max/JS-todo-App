@@ -1,177 +1,156 @@
 // Your Todo List App implementation will go here!
-
-
 let todos = [];
+// attached event listen to form and then console.log
+
+const todoInput = document.querySelector('#todo-input');
+const errorMessage = document.querySelector('#error-message')
+const todoForm = document.querySelector("#todo-form");
+const todoList = document.querySelector("#todo-list");
 
 
+function loadTodosFromStorage() {
+    const storedTodos = localStorage.getItem("todos");
+    if (storedTodos) {
+      todos = JSON.parse(storedTodos);
+    }
 
-const form = document.querySelector('#todo-form');
-const input = document.querySelector('#todo-input');
-const todoList = document.querySelector('#todo-list');
-const errorMessage = document.querySelector('#error-message');
-const todoCount = document.querySelector('#todo-count');
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadTodos();
-  renderTodos();
-  updateTodoCount();
-
-  form.addEventListener('submit', handleFormSubmit);
-  todoList.addEventListener('click', handleListClick);
-  todoList.addEventListener('change', handleToggle);
-});
-
-
-function handleFormSubmit(e) {
-  e.preventDefault();
-
-  const text = input.value.trim();
-
-  // Validation
-  if (!text) {
-    showError('Please enter a todo');
-    return;
-  }
-
-  if (text.length < 3) {
-    showError('Todo must be at least 3 characters');
-    return;
-  }
-
-  hideError();
-
-  addTodo(text);
-  input.value = '';
 }
 
-
-
-function showError(message) {
-  errorMessage.textContent = message;
-  errorMessage.classList.add('show');
-
-  setTimeout(() => {
-    hideError();
-  }, 3000);
-}
-
-function hideError() {
-  errorMessage.classList.remove('show');
-}
-
-
-
-function addTodo(text) {
-  const newTodo = {
-    id: Date.now().toString(),
-    text: text,
-    completed: false,
-    createdAt: new Date().toISOString()
-  };
-
-  todos.push(newTodo);
-  updateUI();
-}
-
-function toggleTodo(id) {
-  todos = todos.map(todo =>
-    todo.id === id
-      ? { ...todo, completed: !todo.completed }
-      : todo
-  );
-
-  updateUI();
+function saveTodosToStorage() {
+    localStorage.setItem("todos", JSON.stringify(todos));
 }
 
 function deleteTodo(id) {
-  todos = todos.filter(todo => todo.id !== id);
+  todos = todos.filter((todo) => todo.id !== id);
   updateUI();
 }
 
 
+function createTodoElement(todo) {
+    const li = document.createElement("li");
+     const completedClass = todo.completed ? " completed" : "";
+     li.className = `todo-item${completedClass}`;
+     li.setAttribute("data-id", todo.id);
+     const checkboxChecked = todo.completed ? "checked" : "";
+     const checkboxAction = todo.completed ? "incomplete" : "complete";
+     
+     li.innerHTML = `
+  <input type="checkbox"
+         class="todo-checkbox"
+         ${checkboxChecked}
+         aria-label="Mark ${todo.text} as ${checkboxAction}">
+  <span class="todo-text"></span>
+  <div class="todo-actions">
+      <button class="delete-btn" aria-label="Delete ${todo.text}">Delete</button>
+  </div>
+`;
+    
+       const textSpan = li.querySelector('.todo-text');
+    textSpan.textContent = todo.text;
 
-function handleListClick(e) {
-  const todoItem = e.target.closest('.todo-item');
-  if (!todoItem) return;
-
-  const id = todoItem.dataset.id;
-
-  if (e.target.classList.contains('delete-btn')) {
-    deleteTodo(id);
-  }
-}
-
-function handleToggle(e) {
-  if (e.target.type === 'checkbox') {
-    const todoItem = e.target.closest('.todo-item');
-    const id = todoItem.dataset.id;
-    toggleTodo(id);
-  }
+    return li;
 }
 
 
 function renderTodos() {
-  todoList.innerHTML = '';
+todoList.innerHTML = "";
+if (todos.length === 0) {
+        todoList.innerHTML = '<li class="empty-state">No todos yet. Add one above!</li>';
+        return;
+}
 
-  if (todos.length === 0) {
-    todoList.innerHTML = '<li class="empty-state">No todos yet. Add one above!</li>';
+todos.forEach((todo) => {
+  const todoElement = createTodoElement(todo);
+  todoList.appendChild(todoElement);
+});
+}
+
+function hideErrorMessage() {
+    errorMessage.classList.remove('show');
+}
+
+function handleTodoListClick(event) {
+  const todoItem = event.target.closest(".todo-item");
+  if (!todoItem) return;
+  const todoId = todoItem.dataset.id;
+  if (event.target.classList.contains("delete-btn")) {
+    deleteTodo(todoId);
     return;
   }
-
-  todos.forEach(todo => {
-    const element = createTodoElement(todo);
-    todoList.appendChild(element);
-  });
 }
-
-function createTodoElement(todo) {
-  const li = document.createElement('li');
-
-  li.className = `todo-item${todo.completed ? ' completed' : ''}`;
-  li.setAttribute('data-id', todo.id);
-
-  li.innerHTML = `
-    <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
-    <span class="todo-text"></span>
-    <div class="todo-actions">
-      <button class="delete-btn">Delete</button>
-    </div>
-  `;
-
-
-  li.querySelector('.todo-text').textContent = todo.text;
-
-  return li;
-}
-
-
 
 function updateUI() {
-  saveTodos();
+  saveTodosToStorage();
   renderTodos();
-  updateTodoCount();
 }
+function handleTodoToggle(event) {
+  if (event.target.type === "checkbox") {
+    const todoItem = event.target.closest(".todo-item");
 
-function updateTodoCount() {
-  if (!todoCount) return;
-
-  const active = todos.filter((todo) => !todo.completed).length;
-  const total = todos.length;
-
-  todoCount.textContent = `${active} of ${total} items remaining`;
-}
-
-
-
-function saveTodos() {
-  localStorage.setItem('todos', JSON.stringify(todos));
-}
-
-function loadTodos() {
-  const stored = localStorage.getItem('todos');
-  if (stored) {
-    todos = JSON.parse(stored);
+    const todoId = todoItem.dataset.id;
+    toggleTodo(todoId);
   }
+}
+function toggleTodo(id) {
+  
+  todos = todos.map((todo) => {
+   
+    const isTargetTodo = todo.id === id;
+
+    if (isTargetTodo) {
+   
+      const updatedTodo = { ...todo, completed: !todo.completed };
+      return updatedTodo;
+    }
+
+    
+    return todo;
+  });
+
+  updateUI();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  loadTodosFromStorage();
+  renderTodos();
+
+  todoForm.addEventListener("submit", handleFormSubmit);
+  todoList.addEventListener("click", handleTodoListClick);
+  todoList.addEventListener("change", handleTodoToggle);
+});
+function addTodo(text) {
+    const newTodo = {
+        id: Date.now().toString(),
+        text: text,
+        completed: false,
+        createdAt: new Date().toISOString()
+    };
+
+    todos.push(newTodo);
+    updateUI();
+}
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+  const rawTodoText = todoInput.value;
+  const todoText = rawTodoText.trim();
+  if (!todoText) {
+    showErrorMessage("Please enter a todo item");
+    return;
+  }
+  const minimumLength = 3;
+  if (todoText.length < minimumLength) {
+    showErrorMessage("Todo must be at least 3 characters long");
+    return;
+  }
+  hideErrorMessage();
+  addTodo(todoText);
+  todoInput.value = "";
+}
+function showErrorMessage(message) {
+  errorMessage.textContent = message;
+  errorMessage.classList.add("show");
+  setTimeout(() => {
+    hideErrorMessage();
+  }, 2000);
 }

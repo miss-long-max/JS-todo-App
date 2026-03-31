@@ -145,40 +145,6 @@ main {
     letter-spacing: 0.025em;
 }
 
-.filter-buttons {
-    display: flex;
-    gap: 8px;
-    background: #ffffffb3;
-    padding: 4px;
-    border-radius: 12px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 12px #0000000d;
-}
-
-.filter-btn {
-    padding: 10px 20px;
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-    color: #64748b;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-weight: 500;
-    font-size: 14px;
-    letter-spacing: 0.025em;
-}
-
-.filter-btn:hover {
-    background: #6366f11a;
-    color: #6366f1;
-}
-
-.filter-btn.active {
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    color: #ffffff;
-    box-shadow: 0 4px 12px #6366f14d;
-}
-
 /* Todo List */
 .todo-list {
     list-style: none;
@@ -233,23 +199,11 @@ main {
     font-weight: 500;
 }
 
-.todo-edit-input {
-    flex: 1;
-    padding: 12px 16px;
-    border: 2px solid #6366f1;
-    border-radius: 12px;
-    font-size: 16px;
-    background: #fffffff2;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 12px #6366f133;
-}
-
 .todo-actions {
     display: flex;
     gap: 12px;
 }
 
-.edit-btn,
 .delete-btn {
     padding: 8px 16px;
     border: none;
@@ -259,20 +213,6 @@ main {
     font-weight: 600;
     letter-spacing: 0.025em;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.edit-btn {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    color: #ffffff;
-    box-shadow: 0 4px 12px #f59e0b4d;
-}
-
-.edit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px #f59e0b66;
-}
-
-.delete-btn {
     background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     color: #ffffff;
     box-shadow: 0 4px 12px #ef44444d;
@@ -283,38 +223,12 @@ main {
     box-shadow: 0 6px 16px #ef444466;
 }
 
-/* List Actions */
-.list-actions {
-    padding: 32px 40px;
-    background: #f8fafccc;
-    backdrop-filter: blur(10px);
+/* Empty state */
+.empty-state {
     text-align: center;
-}
-
-.clear-btn {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.025em;
-    box-shadow: 0 4px 12px #64748b4d;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.clear-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px #64748b66;
-}
-
-.clear-btn:disabled {
-    background: #cbd5e1;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    padding: 40px 20px;
+    color: #64748b;
+    font-style: italic;
 }
 
 /* Footer */
@@ -325,11 +239,6 @@ footer {
     font-style: italic;
     font-size: 14px;
     text-shadow: 0 2px 4px #0000001a;
-}
-
-/* Hidden class for filtering */
-.hidden {
-    display: none !important;
 }
 
 /* Responsive Design */
